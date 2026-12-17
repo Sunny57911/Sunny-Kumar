@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/navbar.css" />
   <link rel="stylesheet" href="assets/css/footer.css" />
+  <link rel="stylesheet" href="assets/css/consent.css" />
   <link rel="stylesheet" href="assets/css/contact.css" />
 </head>
 <body>
@@ -73,8 +74,7 @@
         </div>
 
         <div class="tab-panel is-active" id="tabCalendly">
-          <div class="calendly-inline-widget" data-url="https://calendly.com/sunny57911" style="min-width:280px;height:600px;"></div>
-          <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+          <div class="calendly-host" data-consent-category="calendly" data-calendly-url="https://calendly.com/sunny57911" style="min-width:280px;height:600px;"></div>
         </div>
 
         <div class="tab-panel" id="tabRequest">
@@ -118,6 +118,18 @@
               <label for="reqMessage">What would you like to discuss?</label>
               <textarea id="reqMessage" name="message" placeholder="A line or two of context helps me prepare."></textarea>
             </div>
+            <fieldset class="consent-fieldset">
+              <legend>Your Privacy &amp; Consent Choices</legend>
+              <label class="consent-check-label" for="consentData">
+                <input type="checkbox" class="consent-check" id="consentData" name="consent_data_processing" value="Yes" required />
+                <span>I consent to my name, email and message being used to reply to this request, and to being sent through Web3Forms (a third-party form service) to Sunny's inbox. <span class="req">REQUIRED</span></span>
+              </label>
+              <label class="consent-check-label" for="consentTerms">
+                <input type="checkbox" class="consent-check" id="consentTerms" name="consent_policies_accepted" value="Yes" required />
+                <span>I have read the <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a> and agree to the <a href="terms-of-service.html" target="_blank" rel="noopener">Terms of Service</a>. <span class="req">REQUIRED</span></span>
+              </label>
+              <p class="consent-manage">You can withdraw consent at any time by emailing me. Manage optional cookies in <button type="button" data-cookie-settings>Cookie Settings</button> or read the <a href="cookie-policy.html" target="_blank" rel="noopener">Cookie Policy</a>.</p>
+            </fieldset>
             <div class="form-actions">
               <button type="submit" class="btn btn-amber">Send Request <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
               <span class="form-status" id="requestStatus"></span>
@@ -131,6 +143,7 @@
   <div id="site-footer-mount"></div>
 
   <script src="assets/js/components.js"></script>
+  <script src="assets/js/consent.js"></script>
   <script src="assets/js/contact.js"></script>
 </body>
 </html>

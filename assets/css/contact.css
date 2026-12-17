@@ -58,7 +58,8 @@
 .tab-panel { display: none; }
 .tab-panel.is-active { display: block; }
 
-.calendly-inline-widget {
+.calendly-inline-widget,
+.calendly-host {
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--glass-border);

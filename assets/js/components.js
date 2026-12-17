@@ -76,6 +76,12 @@
             '<a href="https://www.linkedin.com/in/sunny57911" target="_blank" rel="noopener" aria-label="Sunny Kumar on LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>' +
             '<a href="https://github.com/Sunny57911" target="_blank" rel="noopener" aria-label="Sunny Kumar on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>' +
           "</div>" +
+          '<nav class="footer-legal" aria-label="Legal">' +
+            '<a href="privacy-policy.html">Privacy Policy</a>' +
+            '<a href="cookie-policy.html">Cookie Policy</a>' +
+            '<a href="terms-of-service.html">Terms of Service</a>' +
+            '<button type="button" data-cookie-settings>Cookie Settings</button>' +
+          "</nav>" +
           '<div class="footer-meta">&copy; <span id="footerYear">2026</span> Sunny Kumar — Built on climate data and clean code.</div>' +
           '<div class="footer-clock mono-tag"><span class="station-dot"></span>Gurugram, IN &nbsp;&middot;&nbsp; <span id="stationTime">--:--:-- IST</span></div>' +
         "</div>" +

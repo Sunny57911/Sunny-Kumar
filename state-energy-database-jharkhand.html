@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/navbar.css" />
   <link rel="stylesheet" href="assets/css/footer.css" />
+  <link rel="stylesheet" href="assets/css/consent.css" />
   <link rel="stylesheet" href="assets/css/project-detail.css" />
 </head>
 <body>
@@ -47,7 +48,7 @@
       <div class="embed-frame card glass reveal">
         <div class="embed-hint"><i class="fa-solid fa-arrows-up-down-left-right" aria-hidden="true"></i> Click the panel to open the full interactive view</div>
         <div class="embed-shell" id="embedShell" data-src="assets/data/jharkhand-dashboard.html" role="button" tabindex="0" aria-label="Open full-size Jharkhand energy dashboard">
-          <iframe src="assets/data/jharkhand-dashboard.html" title="Jharkhand State Energy Database"></iframe>
+          <iframe data-consent-category="embeds" data-consent-src="assets/data/jharkhand-dashboard.html" title="Jharkhand State Energy Database"></iframe>
           <span class="embed-zoom-tag"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i> Expand</span>
         </div>
       </div>
@@ -69,6 +70,7 @@
   </div>
 
   <script src="assets/js/components.js"></script>
+  <script src="assets/js/consent.js"></script>
   <script src="assets/js/project-detail.js"></script>
 </body>
 </html>

@@ -205,3 +205,12 @@ This project is licensed under the **MIT License**.
 Content and imagery are © Sunny Kumar. Feel free to fork the structure/code for your own portfolio, but please swap out the personal content, photos, and CV before publishing.
 
 ---
+
+
+---
+
+# 🔒 Privacy & Consent
+* `assets/js/consent.js` + `assets/css/consent.css` — cookie banner, **Your Privacy & Consent Choices** dialog, and consent gating (Calendly and map dashboards stay off until allowed).
+* Footer links on every page: Privacy Policy, Cookie Policy, Terms of Service, **Cookie Settings**.
+* Contact form has two required consent checkboxes; the consent record is sent with the request.
+* Policy pages: `privacy-policy.html`, `cookie-policy.html`, `terms-of-service.html` (styles in `assets/css/legal.css`). Review the wording before relying on it as legal advice.

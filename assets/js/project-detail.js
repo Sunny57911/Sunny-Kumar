@@ -16,6 +16,7 @@
     var modalIframe = modal.querySelector("iframe");
 
     function open() {
+      if (window.SiteConsent && !window.SiteConsent.has("embeds")) return; // gate button handles consent
       if (modalIframe && !modalIframe.src) modalIframe.src = src;
       modal.classList.add("is-open");
     }
@@ -24,6 +25,14 @@
     }
 
     shell.addEventListener("click", open);
+    if (window.SiteConsent) {
+      window.SiteConsent.onChange(function () {
+        if (!window.SiteConsent.has("embeds")) {
+          close();
+          if (modalIframe) modalIframe.removeAttribute("src");
+        }
+      });
+    }
     modal.addEventListener("click", function (e) {
       if (e.target === modal) close();
     });

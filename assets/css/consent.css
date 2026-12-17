@@ -1,0 +1,186 @@
+/* ==========================================================================
+   CONSENT — cookie banner, preferences dialog, gated embeds, form checkboxes
+   ========================================================================== */
+
+/* ---- Check mark (shared by dialog + contact form) ------------------------*/
+.consent-check {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0.15rem 0 0;
+  border: 1.5px solid var(--glass-border-strong);
+  border-radius: 6px;
+  background: rgba(6, 12, 14, 0.6);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.consent-check::after {
+  content: "";
+  width: 0.38rem;
+  height: 0.7rem;
+  border: solid #03110f;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  margin-top: -2px;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.consent-check:checked {
+  background: linear-gradient(135deg, var(--teal-400), var(--teal-600));
+  border-color: var(--teal-300);
+}
+.consent-check:checked::after { transform: rotate(45deg) scale(1); }
+.consent-check:disabled { cursor: not-allowed; opacity: 0.7; }
+.consent-check.is-invalid { border-color: var(--amber-400); box-shadow: 0 0 0 3px rgba(241, 170, 18, 0.25); }
+
+/* ---- Banner ----------------------------------------------------------------*/
+.consent-banner {
+  position: fixed;
+  left: var(--sp-5);
+  bottom: var(--sp-5);
+  z-index: 90;
+  width: min(440px, calc(100vw - 2 * var(--sp-5)));
+  padding: var(--sp-5);
+  background: var(--glass-fill-strong);
+  animation: consentIn var(--dur-med) var(--ease-out);
+}
+.consent-banner__title { font-size: var(--step-1); margin-bottom: var(--sp-2); }
+.consent-banner p { font-size: var(--step--1); }
+.consent-banner p a, .consent-links a, .consent-check-label a, .legal a:not(.btn) {
+  color: var(--teal-300);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.consent-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+}
+.consent-banner__actions .btn { flex: 1 1 auto; justify-content: center; }
+@keyframes consentIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (max-width: 520px) {
+  .consent-banner { left: var(--sp-3); right: var(--sp-3); bottom: var(--sp-3); width: auto; }
+}
+
+/* ---- Dialog ----------------------------------------------------------------*/
+.consent-modal { z-index: 110; }
+.consent-modal .modal-box { max-width: 620px; padding: var(--sp-6); }
+.consent-modal h2 { font-size: var(--step-2); padding-right: var(--sp-7); }
+.consent-rows { display: flex; flex-direction: column; gap: var(--sp-3); margin: var(--sp-5) 0; }
+.consent-row {
+  display: flex;
+  gap: var(--sp-4);
+  align-items: flex-start;
+  padding: var(--sp-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-fill-soft);
+  cursor: pointer;
+  transition: border-color var(--dur-fast);
+}
+.consent-row:hover:not(.is-locked) { border-color: var(--glass-border-strong); }
+.consent-row.is-locked { cursor: default; }
+.consent-row__body { display: flex; flex-direction: column; gap: 2px; }
+.consent-row__title { font-family: var(--font-display); font-weight: 600; color: var(--ink-100); }
+.consent-row__title em {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--teal-300);
+  margin-left: var(--sp-2);
+}
+.consent-row__text { font-size: var(--step--1); color: var(--text-secondary); line-height: 1.5; }
+.consent-note { font-size: var(--step--1); color: var(--text-muted); }
+.consent-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  justify-content: flex-end;
+  margin-top: var(--sp-4);
+}
+.consent-links { font-size: var(--step--1); margin-top: var(--sp-5); text-align: center; }
+
+/* ---- Gated embed placeholder ---------------------------------------------*/
+.consent-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--sp-2);
+  min-height: 280px;
+  height: 100%;
+  padding: var(--sp-6) var(--sp-5);
+  border: 1px dashed var(--glass-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--glass-fill-soft);
+  cursor: default;
+}
+.consent-gate > i { font-size: 1.8rem; color: var(--teal-300); margin-bottom: var(--sp-2); }
+.consent-gate p { max-width: 46ch; font-size: var(--step--1); margin: 0; }
+.consent-gate__actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); justify-content: center; margin-top: var(--sp-3); }
+.embed-shell.is-gated { cursor: default; }
+.embed-shell.is-gated::after, .embed-shell.is-gated .embed-zoom-tag { display: none; }
+.booking-panel .consent-gate { min-height: 360px; }
+
+/* ---- Contact form: consent fieldset ---------------------------------------*/
+.consent-fieldset {
+  margin: var(--sp-6) 0 var(--sp-5);
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-fill-soft);
+}
+.consent-fieldset legend {
+  padding: 0 var(--sp-2);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink-100);
+}
+.consent-check-label {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  font-size: var(--step--1);
+  color: var(--text-secondary);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.consent-check-label + .consent-check-label { margin-top: var(--sp-3); }
+.consent-check-label .req { color: var(--amber-400); font-family: var(--font-mono); font-size: 0.7rem; margin-left: 4px; }
+.consent-fieldset .consent-manage { margin-top: var(--sp-4); font-size: var(--step--1); color: var(--text-muted); }
+.consent-fieldset .consent-manage button {
+  color: var(--teal-300);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Footer legal links -----------------------------------------------------*/
+.footer-legal {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2) var(--sp-5);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--glass-border);
+}
+.footer-legal a, .footer-legal button {
+  letter-spacing: inherit;
+  color: var(--text-secondary);
+  transition: color var(--dur-fast);
+}
+.footer-legal a:hover, .footer-legal button:hover { color: var(--teal-300); }
+
+@media (prefers-reduced-motion: reduce) {
+  .consent-banner { animation: none; }
+}

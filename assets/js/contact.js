@@ -64,7 +64,19 @@
         return;
       }
 
+      var consentData = document.getElementById("consentData");
+      var consentTerms = document.getElementById("consentTerms");
+      [consentData, consentTerms].forEach(function (c) { if (c) c.classList.remove("is-invalid"); });
+      if (consentData && consentTerms && (!consentData.checked || !consentTerms.checked)) {
+        [consentData, consentTerms].forEach(function (c) { if (!c.checked) c.classList.add("is-invalid"); });
+        statusEl.textContent = "Please tick both consent boxes so I can handle your request.";
+        (consentData.checked ? consentTerms : consentData).focus();
+        return;
+      }
+
       var formData = new FormData(form);
+      formData.append("consent_recorded_at", new Date().toISOString());
+      formData.append("consent_policy_version", "2026-12-17");
       formData.append("subject", "Meeting request from " + name + " (" + duration + " min, " + date + " " + time + " IST)");
       var payload = Object.fromEntries(formData);
 
@@ -83,6 +95,7 @@
           if (result.ok && result.json.success) {
             statusEl.textContent = "✓ Request sent — I'll get back to you soon.";
             form.reset();
+            form.querySelectorAll(".consent-check").forEach(function (c) { c.classList.remove("is-invalid"); });
           } else {
             statusEl.textContent = "Couldn't send that — opening an email instead.";
             mailtoFallback(name, email, date, time, duration, message);
